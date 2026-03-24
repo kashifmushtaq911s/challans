@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Case {
+  id                 Int       @id @default(autoincrement())
+  diaryNo            String?
+  firNo              String?
+  firDate            DateTime?
+  offences           String?
+  accusedNameFir     String?
+  accusedNameChallan String?
+  pstationName       String?
+  challanDueDate     DateTime?
+  csdateIo           DateTime?
+  csdatePros         DateTime?
+  forwardBy          String?
+  invesOfc           String?
+  reportSubmission   String?
+  courtAssignDate    DateTime?
+  courtName          String?
+  remarks            String?
+  detail             String?
+  challanLink        String?
+  dateOfArrest       DateTime?
+  entryDate          DateTime?
+
+  @@index([firNo])
+  @@index([firDate])
+  @@index([pstationName])
+  @@index([courtName])
+}
